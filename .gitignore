@@ -1,0 +1,28 @@
+# Dependencies & build
+node_modules/
+frontend/dist/
+backend/target/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.ruff_cache/
+**/.oxlintcache/
+*.egg-info/
+.venv/
+venv/
+
+# Env & local
+.env
+.env.*
+!frontend/.env
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Test / tooling caches
+backend-fastapi/tests/api-server.log
