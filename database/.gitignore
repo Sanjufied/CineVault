@@ -1,0 +1,13 @@
+# Ignore downloaded datasets and generated files
+data/
+*.csv
+*.tsv
+*.tsv.gz
+*.json
+*.sql
+*.dump
+*.backup
+*.7z
+*.zip
+*.tar
+*.tar.gz
