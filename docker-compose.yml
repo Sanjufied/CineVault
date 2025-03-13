@@ -1,0 +1,49 @@
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: cinevault-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cinevault
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./database/init:/docker-entrypoint-initdb.d
+      - cinevault_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cinevault"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend-fastapi
+    container_name: cinevault-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:password@database:5432/cinevault
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      SEED_SAMPLE_DATA: "true"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: cinevault-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8080/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  cinevault_pgdata:
