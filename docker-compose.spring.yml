@@ -1,0 +1,16 @@
+# Drop-in swap for the Spring Boot backend on the same host port.
+# The service name, port, and network alias stay `backend`.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.spring.yml up --build
+#
+# Run only one backend image at a time. This file replaces the FastAPI build
+# context and leaves PostgreSQL and the React frontend unchanged.
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/cinevault
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none
