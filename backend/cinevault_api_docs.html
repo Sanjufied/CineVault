@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVault Backend API — Swagger UI</title>
+<style>
+  :root {
+    --bg: #fafafa; --surface: #ffffff; --text: #3b4151; --muted: #6b7280; --border: #d8dde6;
+    --get: #61affe; --get-bg: rgba(97,175,254,.1);
+    --post: #49cc90; --post-bg: rgba(73,204,144,.1);
+    --patch: #50e3c2; --patch-bg: rgba(80,227,194,.1);
+    --delete: #f93e3e; --delete-bg: rgba(249,62,62,.1);
+    --topbar: #1b1b1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .topbar { background: var(--topbar); color: #fff; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .topbar-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+  .topbar-badge { background: #89bf04; color: #1b1b1b; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 10px; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 28px 20px 60px; }
+  .info-header { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 24px; margin-bottom: 24px; }
+  .info-title { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .info-title h1 { font-size: 28px; font-weight: 700; }
+  .pill { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 12px; background: #7d8492; color: #fff; }
+  .pill.oas { background: #89bf04; }
+  .base-url { font-family: monospace; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .tag-section { margin-bottom: 24px; }
+  .tag-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .tag-header h2 { font-size: 20px; font-weight: 700; }
+  .tag-header span { font-size: 13px; color: var(--muted); }
+  .opblock { border: 1px solid var(--border); border-radius: 4px; margin-bottom: 10px; overflow: hidden; background: var(--surface); }
+  .opblock.GET { border-color: var(--get); background: var(--get-bg); }
+  .opblock.POST { border-color: var(--post); background: var(--post-bg); }
+  .opblock.PATCH { border-color: var(--patch); background: var(--patch-bg); }
+  .opblock.DELETE { border-color: var(--delete); background: var(--delete-bg); }
+  .opblock-summary { display: flex; align-items: center; padding: 8px 14px; cursor: pointer; gap: 12px; user-select: none; }
+  .method { min-width: 76px; text-align: center; font-weight: 700; font-size: 13px; color: #fff; padding: 5px 0; border-radius: 3px; }
+  .GET .method { background: var(--get); }
+  .POST .method { background: var(--post); }
+  .PATCH .method { background: var(--patch); color: #1b1b1b; }
+  .DELETE .method { background: var(--delete); }
+  .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; font-size: 14px; }
+  .summary-text { font-size: 13px; color: #4b5563; flex: 1; }
+  .chevron { font-size: 12px; color: var(--muted); transition: transform .15s; }
+  .opblock.open .chevron { transform: rotate(180deg); }
+  .opblock-body { display: none; background: #fff; border-top: 1px solid var(--border); padding: 18px; }
+  .opblock.open .opblock-body { display: block; }
+  .sec-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 8px; }
+  .sec-title:first-child { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #edf0f5; }
+  th { font-weight: 700; background: #f8fafc; }
+  .req { color: #dc2626; font-weight: 700; font-size: 11px; }
+  pre { background: #292d3e; color: #eeffff; padding: 12px 14px; border-radius: 4px; font-size: 12.5px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .status-badge { display: inline-block; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 3px; background: #e6f4ea; color: #137333; margin-right: 8px; }
+  .status-badge.err { background: #fce8e6; color: #c5221f; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-brand"><span>CineVault API</span><span class="topbar-badge">Spring Boot 3.4</span></div>
+  <div style="font-size:12px;color:#9ca3af;">/v3/api-docs • IMDb Dataset</div>
+</div>
+
+<div class="container">
+  <div class="info-header">
+    <div class="info-title">
+      <h1>CineVault Movie & TV Catalog API</h1>
+      <span class="pill">1.0.0</span>
+      <span class="pill oas">OAS 3.1</span>
+    </div>
+    <div class="base-url">[ Base URL: http://localhost:8080/api/v1 ]</div>
+    <p style="font-size:14px;color:#4b5563;">REST API contract powering the CineVault React catalog. Queries 10.2M+ titles, 13M+ cast/crew profiles, and 58.9M+ credits in PostgreSQL.</p>
+  </div>
+
+  <!-- TITLES -->
+  <div class="tag-section">
+    <div class="tag-header">
+      <h2>Titles & Discovery</h2>
+      <span>Search, filter, and inspect movies, TV series, and episodes</span>
+    </div>
+
+    <div class="opblock GET">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">GET</span>
+        <span class="path">/titles/search</span>
+        <span class="summary-text">Multi-filter search across movies and TV shows</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+        <div class="sec-title">Query Parameters</div>
+        <table>
+          <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+          <tr><td><code>q</code></td><td>string</td><td>Full-text / trigram query on <code>primary_title</code> (e.g., <code>Inception</code>)</td></tr>
+          <tr><td><code>type</code></td><td>string</td><td><code>movie</code> | <code>tvSeries</code> | <code>tvMiniSeries</code> | <code>short</code></td></tr>
+          <tr><td><code>genre</code></td><td>string</td><td>Single genre tag (e.g., <code>Sci-Fi</code>, <code>Drama</code>, <code>Thriller</code>)</td></tr>
+          <tr><td><code>minRating</code></td><td>number</td><td>Minimum IMDb average rating (0.0 – 10.0)</td></tr>
+          <tr><td><code>yearFrom</code> / <code>yearTo</code></td><td>integer</td><td>Release year range filter</td></tr>
+          <tr><td><code>page</code> / <code>size</code></td><td>integer</td><td>Pagination controls (max <code>size=50</code>)</td></tr>
+        </table>
+        <div class="sec-title">Responses</div>
+        <p style="margin-bottom:6px;"><span class="status-badge">200</span> Paginated TitleCardDTO results</p>
+<pre>{
+  "content": [
+    {
+      "tconst": "tt1375666",
+      "titleType": "movie",
+      "primaryTitle": "Inception",
+      "startYear": 2010,
+      "runtimeMinutes": 148,
+      "genres": ["Action", "Adventure", "Sci-Fi"],
+      "averageRating": 8.8,
+      "numVotes": 2589120
+    }
+  ],
+  "totalElements": 1,
+  "totalPages": 1,
+  "number": 0,
+  "size": 20
+}</pre>
+      </div>
+    </div>
+
+    <div class="opblock GET">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">GET</span>
+        <span class="path">/titles/top-rated</span>
+        <span class="summary-text">Top-rated titles ranked by weighted rating</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+        <div class="sec-title">Query Parameters</div>
+        <table>
+          <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+          <tr><td><code>type</code></td><td>string</td><td><code>movie</code> or <code>tvSeries</code> (default: <code>movie</code>)</td></tr>
+          <tr><td><code>genre</code></td><td>string</td><td>Optional genre filter</td></tr>
+          <tr><td><code>minVotes</code></td><td>integer</td><td>Minimum vote count threshold (default: <code>25000</code>)</td></tr>
+        </table>
+        <div class="sec-title">Responses</div>
+        <p><span class="status-badge">200</span> Ranked list of top titles</p>
+      </div>
+    </div>
+
+    <div class="opblock GET">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">GET</span>
+        <span class="path">/titles/{tconst}</span>
+        <span class="summary-text">Get full title details and top-billed cast & crew</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+        <div class="sec-title">Path Parameters</div>
+        <table>
+          <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+          <tr><td><code>tconst</code> <span class="req">*required</span></td><td>string</td><td>IMDb title identifier (e.g., <code>tt0111161</code>)</td></tr>
+        </table>
+        <div class="sec-title">Responses</div>
+        <p style="margin-bottom:6px;"><span class="status-badge">200</span> TitleDetailDTO with ordered credits</p>
+<pre>{
+  "tconst": "tt1375666",
+  "primaryTitle": "Inception",
+  "originalTitle": "Inception",
+  "titleType": "movie",
+  "startYear": 2010,
+  "runtimeMinutes": 148,
+  "genres": ["Action", "Adventure", "Sci-Fi"],
+  "rating": { "averageRating": 8.8, "numVotes": 2589120 },
+  "credits": [
+    {
+      "ordering": 1,
+      "nconst": "nm0000138",
+      "primaryName": "Leonardo DiCaprio",
+      "category": "actor",
+      "characters": ["Cobb"]
+    },
+    {
+      "ordering": 10,
+      "nconst": "nm0634240",
+      "primaryName": "Christopher Nolan",
+      "category": "director",
+      "characters": []
+    }
+  ]
+}</pre>
+      </div>
+    </div>
+
+    <div class="opblock GET">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">GET</span>
+        <span class="path">/titles/{tconst}/seasons/{seasonNumber}</span>
+        <span class="summary-text">List all episodes in a TV series season</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+<pre>[
+  {
+    "tconst": "tt0959621",
+    "seasonNumber": 1,
+    "episodeNumber": 1,
+    "primaryTitle": "Pilot",
+    "startYear": 2008,
+    "runtimeMinutes": 58,
+    "averageRating": 9.1
+  }
+]</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEOPLE -->
+  <div class="tag-section">
+    <div class="tag-header">
+      <h2>Cast & Crew</h2>
+      <span>Actor and filmmaker biographies and credits</span>
+    </div>
+    <div class="opblock GET">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">GET</span>
+        <span class="path">/people/{nconst}</span>
+        <span class="summary-text">Get person profile and notable filmography</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+<pre>{
+  "nconst": "nm0634240",
+  "primaryName": "Christopher Nolan",
+  "birthYear": 1970,
+  "deathYear": null,
+  "primaryProfessions": ["writer", "director", "producer"],
+  "filmography": [
+    { "tconst": "tt1375666", "primaryTitle": "Inception", "startYear": 2010, "category": "director", "averageRating": 8.8 }
+  ]
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- WATCHLIST -->
+  <div class="tag-section">
+    <div class="tag-header">
+      <h2>User Watchlist</h2>
+      <span>Save titles, track watch progress, and record personal scores</span>
+    </div>
+
+    <div class="opblock GET">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">GET</span>
+        <span class="path">/users/{userId}/watchlist</span>
+        <span class="summary-text">Fetch user watchlist filtered by status</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+        <p><span class="status-badge">200</span> List of saved titles with user status & score</p>
+      </div>
+    </div>
+
+    <div class="opblock POST">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">POST</span>
+        <span class="path">/users/{userId}/watchlist</span>
+        <span class="summary-text">Add title to watchlist</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+<pre>{
+  "tconst": "tt1375666",
+  "status": "WANT_TO_WATCH"
+}</pre>
+        <p style="margin-top:8px;"><span class="status-badge">201</span> Added to watchlist &nbsp; <span class="status-badge err">404</span> Invalid <code>tconst</code></p>
+      </div>
+    </div>
+
+    <div class="opblock PATCH">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">PATCH</span>
+        <span class="path">/users/{userId}/watchlist/{tconst}</span>
+        <span class="summary-text">Update watch status or personal rating (1–10)</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+<pre>{
+  "status": "COMPLETED",
+  "userRating": 9
+}</pre>
+      </div>
+    </div>
+
+    <div class="opblock DELETE">
+      <div class="opblock-summary" onclick="toggleOp(this)">
+        <span class="method">DELETE</span>
+        <span class="path">/users/{userId}/watchlist/{tconst}</span>
+        <span class="summary-text">Remove title from watchlist</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="opblock-body">
+        <p><span class="status-badge">204</span> Removed from watchlist</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function toggleOp(el) { el.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
